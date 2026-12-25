@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# pearshell-update: what is installed, and the way back to the previous install.
+#
+#   pearshell-update rollback [--yes]   go back to the previous install
+#   pearshell-update status             what is installed
+#
+# "check" and "update" are switched off and nothing is ever downloaded. Install a new version from
+# your own copy of the source with  ./install.sh
+
+set -uo pipefail
+
+DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+STATE_DIR="$DATA_HOME/pearshell"
+STATE_FILE="$STATE_DIR/state.env"
+BACKUP_DIR="$STATE_DIR/backups"
+
+state_get() { [ -f "$STATE_FILE" ] && sed -n "s/^$1=//p" "$STATE_FILE" | head -n1; }
+
+DEST="$(state_get dest)"; DEST="${DEST:-$CONFIG_HOME/quickshell/PearShell}"
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Version of the code that is actually running: the VERSION file shipped next to this script (e.g. "0.3.7").
+# The state file (written by install.sh) is only the fallback, so a stale/missing state can no longer cause a false "update".
+LOCAL_VERSION=""
+[ -f "$SELF_DIR/VERSION" ] && LOCAL_VERSION="$(head -n1 "$SELF_DIR/VERSION" | tr -d '[:space:]')"
+INSTALLED="$LOCAL_VERSION"
+[ -z "$INSTALLED" ] && INSTALLED="$(state_get installed)"
+INSTALLED="${INSTALLED:-unknown}"
+
+YES=0
+
+short() { case "$1" in [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*) printf '%.7s' "$1" ;; *) printf '%s' "$1" ;; esac; }
+
+cmd_rollback() {
+    local last
+    last=$(ls -1dt "$BACKUP_DIR"/*/ 2>/dev/null | head -n1)
+    [ -n "$last" ] && [ -d "${last}PearShell" ] || { echo "No backup to restore." >&2; return 1; }
+    if [ "$YES" = 0 ]; then
+        printf 'Restore the install saved in %s? [y/N] ' "$last"
+        read -r a || a=""
+        case "$a" in [Yy]*) ;; *) echo "Cancelled."; return 1 ;; esac
+    fi
+    # copied next to it first, so a full disk cannot leave you without a shell
+    rm -rf "$DEST.rollback"
+    cp -a "${last}PearShell" "$DEST.rollback" || { rm -rf "$DEST.rollback"; echo "Could not copy the backup, nothing was changed." >&2; return 1; }
+    rm -rf "$DEST" && mv "$DEST.rollback" "$DEST" || return 1
+    sed -i 's/^installed=.*/installed=unknown/' "$STATE_FILE" 2>/dev/null
+    touch "$DEST/shell.qml"
+    echo "Restored. PearShell reloads by itself."
+}
+
+cmd_status() {
+    echo "installed : $(short "$INSTALLED")"
+    echo "location  : $DEST"
+    local when; when=$(state_get installed_at); [ -n "$when" ] && echo "installed : $when"
+    return 0
+}
+
+usage() { sed -n '2,/^set -uo/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'; }
+
+cmd="${1:-help}"; [ $# -gt 0 ] && shift
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -y|--yes) YES=1 ;;
+        -h|--help) cmd=help ;;
+        *) echo "unknown option: $1" >&2; exit 2 ;;
+    esac
+    shift
+done
+
+case "$cmd" in
+    check|update) echo "Updates are switched off in this fork. Install from your own copy of the source with ./install.sh" >&2; exit 1 ;;
+    rollback) cmd_rollback ;;
+    status) cmd_status ;;
+    help|-h|--help) usage ;;
+    *) echo "unknown command: $cmd" >&2; usage >&2; exit 2 ;;
+esac

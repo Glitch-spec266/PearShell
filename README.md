@@ -1,55 +1,56 @@
-<h1 align="center">MacShell</h1>
+<h1 align="center">PearShell</h1>
+
+<p align="center"><img width="128" height="128" alt="PearShell logo" src="PearShell/assets/pearshell-logo.png" /></p>
 
 <p align="center">
-  A macOS Tahoe–style <b>menu bar + Dock</b> for Hyprland, built on <a href="https://quickshell.org">Quickshell</a>,<br>
-  with a real-time <b>Liquid Glass</b> refraction shader, and a lock screen, <b>MacLock</b>.
+  A Mac-style desktop shell for <b>Hyprland</b>, built on <a href="https://quickshell.org">Quickshell</a>: menu bar, Dock,
+  notch, Spotlight,<br>Control Center, Mission Control, widgets and a lock screen, in one process.
 </p>
 
-<p align="center">
-  <img width="128" height="128" alt="macshell-logo" src="https://github.com/user-attachments/assets/bc67b3fa-33a6-4326-9752-f0d271d0ed22" />
-</p>
+PearShell is a fork of **[MacShell](https://github.com/0-ss/MacShell)** by Rickky (0-ss) that adds a notch and fixes crashes.
+It is a parody name: PearShell is not made by, or connected to, Apple.
 
-<h1 align="center">Showcase</h1>
+## What is different from MacShell
 
-<p align="center">
-  <img width="854" alt="MacShell quick showcase" src="https://github.com/user-attachments/assets/b75da31c-73a3-4830-af70-2e0b74f85bf0" />
-  <br>
-  <sub>Quick showcase (OLD)</sub>
-</p>
+**The notch** (Settings → Notifications → Dynamic Island). It grows out of the top edge when there is something to show, and is
+gone when there is not:
 
-<p align="center">
-  <a href="#screenshots">Screenshots</a> ·
-  <a href="#requirements">Requirements</a> ·
-  <a href="#install">Install</a> ·
-  <a href="#updating">Updating</a> ·
-  <a href="#hyprland-configuration-lua">Hyprland config</a> ·
-  <a href="#maclock">MacLock</a> ·
-  <a href="#troubleshooting">Troubleshooting</a>
-</p>
+<p align="center"><img width="100%" alt="The notch: its menu, music, and a notification" src="docs/notch.png" /></p>
 
----
+- Music with controls, notifications, timers and alarms, and short alerts for charging, low battery, microphone, camera and
+  screen sharing.
+- A small dot left of the desktop numbers opens its menu: apps ranked by how often you use them (type to search, Return to open),
+  the player, quick timers, Stay Awake, and the next calendar event. Also `qs -c PearShell ipc call island toggle`.
+- It does not poll, and nothing is drawn while it is hidden. Glass on mains power, solid black on battery.
 
-A macOS Tahoe–style **menu bar + Dock** for Hyprland, built on [Quickshell](https://quickshell.org), with a real-time
-"Liquid Glass" refraction shader, window previews, Spotlight, clipboard/emoji picker, notifications, Control Center,
-screenshots, screen recording, desktop widgets (weather, calendar, clock, music player), a wallpaper picker, an
-Alt+Tab switcher and a full lock screen, all in one Quickshell process.
+**Fixes**
 
-The repository also ships **MacLock**, a matching Liquid Glass lock screen. It is a separate Quickshell config on
-purpose: it runs as its own process, so a shell crash can never take the lock with it.
+- The `invalid object` crash when windows close ([MacShell #41](https://github.com/0-ss/MacShell/issues/41)): the shell no longer
+  captures every window while no glass is on screen. See [Known issues](#known-issues) for what is left of it.
+- Stopping an alarm or a finished timer could end the whole shell.
+- Notifications that never went away ([#79](https://github.com/0-ss/MacShell/issues/79)).
+- Apps started from the shell could inherit a limit that kills them ([#61](https://github.com/0-ss/MacShell/issues/61)).
+- The lock screen refused the right password on systems without hyprlock ([#62](https://github.com/0-ss/MacShell/issues/62)).
+- Another user of the same computer could prepare your folder of the optional login screen and so overwrite your files.
+- Subtraction in the Spotlight calculator.
 
-Best icon pack for the shell: https://github.com/Scrimas/MacOS-Like
+**Also new:** choose the menu bar logo (pear, Apple, your own picture, or none) and whether your system's logo sits next to it
+(Settings → Menu Bar).
 
 > **Heads up:** this targets **Hyprland 0.55+ with a Lua config** (`hyprland.lua`) and a recent **Quickshell (0.3.x)**.
 > See [Requirements](#requirements) and [Known issues](#known-issues).
 
+**Coming from MacShell?** Uninstall it first (`install.sh --uninstall` in its folder), or both start. PearShell uses the same
+settings files for the bar and the Dock, and copies the rest over at the first install.
+
 ## Screenshots
 
-### MacShell
+### PearShell
 
 **The whole desktop:** widgets, the menu bar on top and the Dock at the bottom.
 
 <p align="center">
-  <img width="100%" alt="MacShell desktop: widgets, the menu bar on top and the Dock at the bottom" src="https://github.com/user-attachments/assets/600f75bc-b4d1-442d-bec5-41ee7dfa5023" />
+  <img width="100%" alt="PearShell desktop: widgets, the menu bar on top and the Dock at the bottom" src="https://github.com/user-attachments/assets/600f75bc-b4d1-442d-bec5-41ee7dfa5023" />
 </p>
 
 <p align="center">
@@ -60,7 +61,7 @@ Best icon pack for the shell: https://github.com/Scrimas/MacOS-Like
 **The Dock,** with Liquid Glass.
 
 <p align="center">
-  <img width="100%" alt="The MacShell Dock with Liquid Glass" src="https://github.com/user-attachments/assets/edf45f8f-b71a-4bc5-9880-46dafbebf47c" />
+  <img width="100%" alt="The PearShell Dock with Liquid Glass" src="https://github.com/user-attachments/assets/edf45f8f-b71a-4bc5-9880-46dafbebf47c" />
 </p>
 
 **Control Center (New)**
@@ -69,17 +70,17 @@ Best icon pack for the shell: https://github.com/Scrimas/MacOS-Like
   <img width="313" height="510" alt="image" src="https://github.com/user-attachments/assets/cb6c5708-5786-4328-89bd-24737d39e482" />
 </p>
 
-### MacLock
+### PearLock
 
 <table align="center">
   <tr>
     <td align="center" width="50%">
-      <img width="100%" alt="MacLock lock screen" src="https://github.com/user-attachments/assets/6ef28e50-612f-4e7b-9822-c0aa0168a6ae" />
+      <img width="100%" alt="PearLock lock screen" src="https://github.com/user-attachments/assets/6ef28e50-612f-4e7b-9822-c0aa0168a6ae" />
       <br>
       <sub>Lock screen</sub>
     </td>
     <td align="center" width="50%">
-      <img width="100%" alt="MacLock lock screen with the media player" src="https://github.com/user-attachments/assets/0d15dc6f-8def-47dc-8e42-fa2959e7e5eb" />
+      <img width="100%" alt="PearLock lock screen with the media player" src="https://github.com/user-attachments/assets/0d15dc6f-8def-47dc-8e42-fa2959e7e5eb" />
       <br>
       <sub>Lock screen media player</sub>
           <td align="center" width="50%">
@@ -90,16 +91,16 @@ Best icon pack for the shell: https://github.com/Scrimas/MacOS-Like
 ## Files
 
 ```
-MacShell/               (this repository)
-├── install.sh          installer / updater
+PearShell/               (this repository)
+├── install.sh          installer
 ├── README.md
-├── MacShell/           the shell      ->  ~/.config/quickshell/MacShell
-└── MacLock/            the lock screen ->  ~/.config/quickshell/MacLock
+├── PearShell/           the shell      ->  ~/.config/quickshell/PearShell
+└── PearLock/            the lock screen ->  ~/.config/quickshell/PearLock
 ```
 
 The two are installed as **separate** Quickshell configs (neither lives inside the other).
 
-**MacShell**
+**PearShell**
 
 | File | Purpose |
 |---|---|
@@ -113,17 +114,17 @@ The two are installed as **separate** Quickshell configs (neither lives inside t
 | `SPopUp.qml`, `Dissolve.qml`, `MorphText.qml`, `MorphGlyph.qml`, `WGlyph.qml`, `ClockGlyph.qml`, `Wheel.qml` | Shared UI pieces and effects. |
 | `liquidglass.frag` (+ `contourglow`, `tintcard`, `dust`, `burn`, `fade`) | Shaders. Prebuilt `.frag.qsb` files ship next to them; `liquidglass.frag` is recompiled with `qsb` on first run. |
 | `EmojiData.js` | Emoji fallback data for Spotlight (from [gemoji](https://github.com/github/gemoji), MIT). |
-| `macshell-update` | Update tool (installed to `~/.local/bin`, see [Updating](#updating)). The installer also writes `macshell-start`, the script the Hyprland autostart runs. |
+| `pearshell-update` | Puts the previous install back (`rollback`) or shows what is installed (`status`); it never goes online. The installer also writes `pearshell-start`, the script the Hyprland autostart runs. |
 | `apple-logo-black.svg`, `apple-logo-white.svg` | Menu bar logo. |
 | `assets/` | Icons and the credits pictures. |
 
-**MacLock**
+**PearLock**
 
 | File | Purpose |
 |---|---|
 | `shell.qml` | Entry point: session lock, IPC (`lockscreen`), preview mode. |
 | `LockScreen.qml` | The lock screen UI and PAM password check. |
-| `lock-via-ipc.sh` | Helper for your keybind: starts MacLock if needed, then locks. |
+| `lock-via-ipc.sh` | Helper for your keybind: starts PearLock if needed, then locks. |
 | `Glass.qml`, `Glyph.qml`, `MorphGlyph.qml`, `MorphText.qml`, `ClockGlyph.qml`, `ContourGlow.qml` and the `*.frag` / `*.qsb` shaders | Visuals. |
 | `hyprland.lua` | Snippet with the keybind (copy it into your config). |
 
@@ -142,16 +143,16 @@ and more files...
 | `qt6-svg` (recommended) | SVG app icons. |
 | `hyprctl`, `sh`, `xdg-open` | Core. |
 | An **icon theme** (Papirus, Adwaita, …) set for Qt apps | App icons in the Dock and Spotlight come from the system theme. If icons are blank, set one with `qt6ct` or `QS_ICON_THEME`. |
-| `curl`, `tar` | Used by the installer and the updater, and by the Weather widget. |
+| `curl`, `tar` | Used by the dependency step and by the Weather widget. |
 | Font **Inter** (default) | Falls back to the system font; "Noto Sans" / "System" can be chosen in Settings. |
 
-### MacLock (only if you use the lock screen)
+### PearLock (only if you use the lock screen)
 
 | What | Why |
 |---|---|
-| A PAM stack at `/etc/pam.d/hyprlock` (installed by the `hyprlock` package) | MacLock checks passwords with it. The installer warns if the file is missing. |
+| A PAM stack at `/etc/pam.d/hyprlock` (installed by the `hyprlock` package) | PearLock checks passwords with it. The installer warns if the file is missing. |
 | Quickshell with the **Pam** and **session-lock** modules | Distro packages normally include them. |
-| Hyprland `misc:allow_session_lock_restore` (recommended) | Lets a restarted MacLock take over a lock if it ever dies. |
+| Hyprland `misc:allow_session_lock_restore` (recommended) | Lets a restarted PearLock take over a lock if it ever dies. |
 
 ### Optional (missing tools just disable that feature)
 
@@ -171,12 +172,12 @@ and more files...
 | Lock / Sleep / Restart / Shut Down | `loginctl`, `systemctl` (UWSM sessions are stopped via `uwsm`) |
 | Trash watching / emptying | `inotify-tools` (`inotifywait`), `ktrash6`/`ktrash5`, or a file manager (`dolphin`, `nautilus`, `thunar`, `nemo`, `pcmanfm-qt`) |
 | Folder pickers in Settings, picking a picture for an Image widget | `zenity`, `kdialog` or `yad` |
-| "About This Linux" | `fastfetch` or `neofetch` |
+| UI sounds | `python-numpy` (the installer synthesizes them once) |
 | Do Not Disturb (Focus) | `dunstctl`, `makoctl` or `swaync-client` (only if you keep one of those) |
 | Emoji search keywords | `emoji-test.txt` from the `unicode-emoji` package (otherwise `EmojiData.js` is used) |
 | Setting the wallpaper | `awww` (recommended; its daemon is started for you). Fallbacks: `swww`, Noctalia, `hyprpaper`, `swaybg` — or set a command yourself (see [Wallpaper](#wallpaper)) |
 | Animated (video) wallpapers | `mpvpaper`, `ffmpeg` (thumbnails and previews) |
-| Installer extras | `rsync` (faster file sync), `systemd` (daily automatic updates) |
+| Installer extras | `rsync` (faster file sync) |
 | Default apps | terminal `kitty`, file opener `xdg-open` — change `terminal`, `launcher`, `filesCmd`, `clipboardCmd` in `~/.config/macbar/settings.json` |
 
 ### Conflicts
@@ -215,30 +216,27 @@ This shell **replaces** your bar, dock and notification daemon. Stop anything th
    `bash install.sh --deps-only` does just this step.
    Hyprland 0.55+ with a Lua config may need a newer package than your distro ships, so check `hyprctl version`.
    Debian/Ubuntu have no `quickshell` / `hyprland` packages: build those from source.
-2. Run the installer a clone:
+2. Clone this repository and run its installer:
    ```sh
-   git clone https://github.com/0-ss/MacShell
-   cd MacShell
+   git clone https://github.com/Glitch-spec266/PearShell
+   cd PearShell
    bash install.sh
    ```
-   then choose 6 (For GUI installer, recommended)
-   
-   The installer will create a new .lua file in your /.config/hypr/ that have keybinds and auto start, so you don't need to to manually bind MacShell.
-   
-   It installs **MacShell** to `~/.config/quickshell/MacShell` and **MacLock** to `~/.config/quickshell/MacLock`,
-   and adds the autostart and keybinds to your Hyprland config: a .lua file called `macshell.lua` which is located here `/.config/hypr/` (Hyprland 0.55+),
-   when there is no Lua config. The block runs `~/.local/bin/macshell-start`, which waits for
-   the compositor, never starts a second copy and restarts the shell if it crashes. Remove the block between the
-   `MacShell (added by install.sh)` markers to undo it. Your settings are never touched, and the previous
-   install is backed up first (last 3 kept in `~/.local/share/macshell/backups/`).
+   and choose 1.
 
-   When run from a clone, the installer first checks GitHub: if the repository has a newer version (and your clone has
-   no uncommitted changes) it downloads and installs that one automatically.
+   It installs **PearShell** to `~/.config/quickshell/PearShell` and **PearLock** to `~/.config/quickshell/PearLock`,
+   and adds the autostart and keybinds to your Hyprland config: a .lua file called `pearshell.lua` which is located here `/.config/hypr/` (Hyprland 0.55+),
+   when there is no Lua config. The block runs `~/.local/bin/pearshell-start`, which waits for
+   the compositor, never starts a second copy and restarts the shell if it crashes. Remove the block between the
+   `PearShell (added by install.sh)` markers to undo it. Your settings are never touched, and the previous
+   install is backed up first (last 3 kept in `~/.local/share/pearshell/backups/`).
+
+   This fork never downloads itself: exactly the files in the clone are installed.
 
    Don't reach the install folders through a symlink; Quickshell ≥ 0.3 derives its state folders from the link path.
 4. Try it:
    ```sh
-   qs -c MacShell
+   qs -c PearShell
    ```
    On first run with the Liquid Glass style, `liquidglass.frag` is compiled with `qsb` and cached in
    `~/.config/macdock/liquidglass.frag.qsb`. Watch for `[macbar-glass] state: ready` in the log.
@@ -256,56 +254,39 @@ This shell **replaces** your bar, dock and notification daemon. Stop anything th
 | `--no-services` | Don't enable system services (bluetooth, NetworkManager, power-profiles-daemon, PipeWire). |
 | `--no-autostart` | Don't touch the Hyprland config. |
 | `--no-rules` | Don't add the Liquid Glass layer rules to the Hyprland config. |
-| `--channel release\|main` | `release` (default): latest release, or the newest commit if there are none. `main`: always the newest commit. |
-| `--no-lock` | Install MacShell only, without MacLock. |
-| `--check` | Only check for a newer version (exit 0 = up to date, 10 = update available). |
-| `--local` | Install the local clone as it is, don't look for a newer version on GitHub. |
-| `--auto-update` / `--no-auto-update` | Set up / remove a daily systemd user timer that installs updates by itself. |
-| `--ref REF` | Install a specific tag or commit. |
-| `--from-dir DIR` | Install from a local folder instead of downloading. |
-| `--uninstall` | Remove MacShell and MacLock (settings are kept). |
+| `--no-lock` | Install PearShell only, without PearLock. |
+| `--from-dir DIR` | Install from another local folder. |
+| `--uninstall` | Remove PearShell and PearLock (settings are kept). |
 
-Environment: `MACSHELL_REPO`, `MACSHELL_BRANCH`, `MACSHELL_CHANNEL`, `MACSHELL_DEST`, `MACLOCK_DEST`, `GITHUB_TOKEN`.
+Environment: `PEARSHELL_FROM_DIR`, `PEARSHELL_DEST`, `PEARLOCK_DEST`.
 
 ## Updating
 
-The Best way to make sure you have the latest update Is to delete the MacShell folder in /home/ (needed) and run this again :
+Automatic updates are off in this fork: nothing checks for, downloads or runs new code. Run `git pull` in your clone, then
+`bash install.sh` again; your settings stay. `pearshell-update rollback` puts the previous install back.
 
-   ```sh
-   git clone https://github.com/0-ss/MacShell
-   cd MacShell
-   bash install.sh
-   ```
-Then Choose install
+## Host desktop settings
 
-```
-MacShell (installed: x.x.x)
+For a desktop that already has its own wallpaper, window titlebars or locker. All of them are optional keys in
+`~/.config/macbar/settings.json`; without them the shell behaves as before.
 
-  1) Install shell (Best for install and updating)
-  2) Check for updates (Only checks for updates)
-  3) Uninstall shell
-  4) Bind help
-  5) Check this setup (doctor)
-  6) Graphical Installer "Choose it for better updating/installing"
-  q) Quit
-```
+| Key | Effect |
+|---|---|
+| `"externalWallpaper": true` | The desktop draws the wallpaper. The shell starts and calls no wallpaper program. |
+| `"wallpaperPath": "/path"` | The picture the glass refracts, read again when the file changes. |
+| `"wallpaperCommand": ["program", "arg"]` | Run with the picture's path added when a wallpaper is picked in the shell (with `externalWallpaper`). |
+| `"windowControls": false` | No titlebars from the shell. |
+| `"lockCommand": ["program", "arg"]` | Run instead of PearLock (PearLock stays the fallback when the program is missing). |
 
-- **Install shell** installs MacShell and MacLock (or reinstalls them).
-- **Check for updates** compares your version with GitHub and, if there is a newer one, asks whether to install it (y/n).
-- **Uninstall shell** removes MacShell and MacLock (your settings are kept).
-- **Bind help** opens the Hyprland keybind section of this README in your browser.
-- **Check this setup** checks your current setup, looks for issues and solves it.
-- **Graphical Installer** runs the Graphical Installer "GUI" absolutely recommended
-
-The other tools are still available as options: `--doctor`, `--low-power`, `--deps-only` (see `--help`).
+`qs -c PearShell ipc call window minimize` minimises the focused window with the genie, `window restore` brings the last one back.
 
 ## Hyprland configuration (Lua)
 
 ```lua
 -- autostart (remove other bars / docks / notification daemons first).
--- install.sh adds this for you; macshell-start waits for the compositor and restarts the shell if it crashes.
+-- install.sh adds this for you; pearshell-start waits for the compositor and restarts the shell if it crashes.
 hl.on("hyprland.start", function()
-    hl.exec_cmd("sh ~/.local/bin/macshell-start")
+    hl.exec_cmd("sh ~/.local/bin/pearshell-start")
 end)
 
 -- layer rules: blur for the glass surfaces
@@ -313,57 +294,66 @@ hl.layer_rule({ name = "macdock",  match = { namespace = "macdock"  }, blur = tr
 hl.layer_rule({ name = "macspot",  match = { namespace = "macspot"  }, blur = true, ignore_alpha = 0.05, no_anim = true })
 hl.layer_rule({ name = "macbarbg", match = { namespace = "macbarbg" }, blur = true, ignore_alpha = 0.05, no_anim = true })
 hl.layer_rule({ name = "macshot",  match = { namespace = "macshot"  }, no_anim = true })   -- optional: no fade on the screenshot picker
+hl.layer_rule({ name = "macpolkit", match = { namespace = "pearshell-polkit" }, blur = true, ignore_alpha = 0.6, no_anim = true })
 
 -- The Settings window floats and centres itself when it opens, so it needs no window rule.
 
 -- keybinds (the name after -c is the config folder name, case-sensitive)
-local qs = "qs -c MacShell ipc call "
+local qs = "qs -c PearShell ipc call "
 
 hl.bind("SUPER + V",          hl.dsp.exec_cmd(qs .. "spotlight clipboard"))
 hl.bind("SUPER + period",     hl.dsp.exec_cmd(qs .. "spotlight emoji"))
 hl.bind("SUPER + Space",      hl.dsp.exec_cmd(qs .. "spotlight toggle"))
 hl.bind("ALT + TAB",          hl.dsp.exec_cmd(qs .. "switcher next"))
-hl.bind("CTRL + ALT + W",     hl.dsp.exec_cmd(qs .. "wallpapers toggle"))
 hl.bind("PRINT",              hl.dsp.exec_cmd(qs .. "screenshot region"))
 
--- MacLock (lock screen)
-hl.bind("SUPER + L",          hl.dsp.exec_cmd("sh ~/.config/quickshell/MacLock/lock-via-ipc.sh"))
+-- Mission Control: swipe up with three fingers (again, or down, to leave); swipe down = the windows of the app you are in.
+-- A global shortcut of the shell (no process is started), fired by `start`: as soon as Hyprland recognises the swipe, not when the
+-- fingers are lifted. Needs Hyprland 0.55+ (Lua gestures). Inside Mission Control a three-finger sideways swipe changes desktop: the shell borrows
+-- the horizontal 3-finger gesture while it is open and gives Hyprland's `action = "workspace"` back when it closes.
+pcall(hl.gesture, { fingers = 3, direction = "up",   action = { start = function() hl.dispatch(hl.dsp.global("pearshell:missionControl")) end } })
+pcall(hl.gesture, { fingers = 3, direction = "down", action = { start = function() hl.dispatch(hl.dsp.global("pearshell:appExpose")) end } })
+hl.layer_rule({ name = "macmission", match = { namespace = "macmission" }, no_anim = true })   -- the view animates itself
+
+-- PearLock (lock screen)
+hl.bind("SUPER + L",          hl.dsp.exec_cmd("sh ~/.config/quickshell/PearLock/lock-via-ipc.sh"))
 ```
 
 Change `SUPER + L` if that key is already used. On a classic `hyprland.conf` the same bind is
-`bind = SUPER, L, exec, sh ~/.config/quickshell/MacLock/lock-via-ipc.sh`.
+`bind = SUPER, L, exec, sh ~/.config/quickshell/PearLock/lock-via-ipc.sh`.
 
 Also make sure **blur is enabled** in your Hyprland `decoration` settings, or the "Normal Blur" style won't blur.
 
 ### IPC reference
 
-`qs -c MacShell ipc call <target> <function>`
+`qs -c PearShell ipc call <target> <function>`
 
 | Target | Functions |
 |---|---|
 | `spotlight` | `toggle`, `clipboard`, `emoji`, `apps` |
 | `screenshot` | `region`, `screen`, `window` |
+| `missioncontrol` | `toggle`, `open`, `close`, `app` (App Exposé: the windows of the focused app, minimized ones at the bottom). Inside: three-finger sideways swipe or Ctrl+←/→ change desktop (while it is open the shell borrows Hyprland's 3-finger horizontal gesture and gives `action = "workspace"` back on close; `PEARSHELL_MC_SWIPE=0` leaves it alone) |
 | `wallpapers` | `toggle`, `open`, `close` |
 | `switcher` | `next`, `prev`, `commit`, `cancel` |
 | `settings` | `open` (works even if both the bar and the Dock are disabled) |
 | `widgets` | `refresh` (re-fetch the weather), `edit true\|false` (move / remove desktop widgets) |
 | `glass` | `captures true\|false` (window previews on/off, same as Settings → Dock Behavior → *Live window capture*) |
 
-## MacLock
+## PearLock
 
-A macOS-style lock screen using the same Liquid Glass look (see the [screenshots](#maclock-1) above). Each lock runs in
+A macOS-style lock screen using the same Liquid Glass look (see the [screenshots](#pearlock-1) above). Each lock runs in
 its own process (a Wayland session lock is used once), and `lock-via-ipc.sh` starts a fresh one for every lock, so the
 keybind above is all you need.
 
 ```sh
-sh ~/.config/quickshell/MacLock/lock-via-ipc.sh        # lock now (what the keybind runs)
-qs -c MacLock ipc call lockscreen lock                 # same, if an IPC-ready MacLock is already running
-qs -c MacLock                                          # lock immediately, one-shot (e.g. from hypridle)
-MACLOCK_PREVIEW=1 qs -c MacLock                        # preview the design as a window, no real lock
+sh ~/.config/quickshell/PearLock/lock-via-ipc.sh        # lock now (what the keybind runs)
+qs -c PearLock ipc call lockscreen lock                 # same, if an IPC-ready PearLock is already running
+qs -c PearLock                                          # lock immediately, one-shot (e.g. from hypridle)
+PEARLOCK_PREVIEW=1 qs -c PearLock                        # preview the design as a window, no real lock
 ```
 
 Passwords are checked with PAM (`/etc/pam.d/hyprlock`). To lock on idle or before sleep with `hypridle`, set
-`lock_cmd = sh ~/.config/quickshell/MacLock/lock-via-ipc.sh`.
+`lock_cmd = sh ~/.config/quickshell/PearLock/lock-via-ipc.sh`.
 
 ## Dock icon tint
 
@@ -384,7 +374,7 @@ moves. To change it later use **Edit on Desktop** and press **Choose Image…** 
 
 ## Wallpaper
 
-Changing the wallpaper from Settings, the wallpaper picker (Ctrl+Alt+W) or `ipc call wallpapers` sets the real desktop
+Changing the wallpaper from Settings or `ipc call wallpapers` sets the real desktop
 wallpaper with **`awww`** (its daemon is started automatically if needed), and the widgets, menus and Liquid Glass follow.
 Light/Dark wallpaper pairs (`name-Light.png` / `name-Dark.png`) are applied the same way. Only if `awww` is missing or
 fails are the other tools tried: `swww`, Noctalia, `hyprpaper`, `swaybg`. To use your own command, set
@@ -407,7 +397,7 @@ by default (`wallpaperDir`).
 | `~/.config/macdock/liquidglass.frag.qsb` | Compiled shader cache |
 | `~/.config/macwidgets/settings.json` | Desktop widgets, their placement and the widget size |
 | `~/.config/macwidgets/images/` | Pictures used by Image widgets |
-| `~/.local/share/macshell/` | Installer state, `macshell-update`, backups |
+| `~/.local/share/pearshell/` | Installer state, `pearshell-update`, backups |
 | `~/.cache/macbar/` | Clipboard history helper files (images, timestamps) |
 | `~/Pictures/Screenshots` | Default screenshot folder |
 
@@ -418,19 +408,19 @@ in `~/.config/macbar/settings.json` if you don't want that.
 
 1. `sudo pacman -Syu`, then reboot if the kernel was updated.
 2. Install Hyprland **0.55 or newer** and make sure you have a `hyprland.lua` (`hyprctl version` shows the version).
-3. `git clone https://github.com/0-ss/MacShell && cd MacShell && bash install.sh` and answer yes. It installs every
+3. Run `bash install.sh` in your clone of this fork and answer yes. It installs every
    dependency (on Arch it can build `yay` for `awww` / `mpvpaper`), starts the Bluetooth, Wi-Fi, power-profile and
-   audio services, adds the autostart to `hyprland.lua`, and creates `~/.config/macshell/env`.
-4. Log out and back in (or run `sh ~/.local/bin/macshell-start`), then run `bash install.sh --doctor` if anything
+   audio services, adds the autostart to `hyprland.lua`, and creates `~/.config/pearshell/env`.
+4. Log out and back in (or run `sh ~/.local/bin/pearshell-start`), then run `bash install.sh --doctor` if anything
    looks wrong. On older hardware add `--low-power`.
 
-**Environment variables** (`QS_ICON_THEME`, `QT_QPA_PLATFORM`, `XDG_CURRENT_DESKTOP`, ...): `macshell-start` sets
+**Environment variables** (`QS_ICON_THEME`, `QT_QPA_PLATFORM`, `XDG_CURRENT_DESKTOP`, ...): `pearshell-start` sets
 sensible ones before it starts the shell, so it works whether it was started by Hyprland, a terminal or a keybind.
-Your own go in `~/.config/macshell/env` (the installer creates it with commented examples, including
+Your own go in `~/.config/pearshell/env` (the installer creates it with commented examples, including
 `QSG_RHI_BACKEND=opengl`, `QSG_RENDER_LOOP=basic` and `QT_QUICK_BACKEND=software` for old graphics).
 
-**Wallpaper after a reboot:** `awww` forgets its image at every shutdown. MacShell remembers the wallpaper you picked
-in the picker and puts it back at login (and `macshell-start` runs `awww restore` first). Pick a wallpaper once after
+**Wallpaper after a reboot:** `awww` forgets its image at every shutdown. PearShell remembers the wallpaper you picked
+in the picker and puts it back at login (and `pearshell-start` runs `awww restore` first). Pick a wallpaper once after
 updating and it stays.
 
 ## Troubleshooting
@@ -440,26 +430,23 @@ updating and it stays.
 | Glass looks flat / "Normal Blur" | `qsb` missing (install `qt6-shadertools`) — the log shows `[macbar-glass] state: failed`. Or ship a prebuilt `liquidglass.frag.qsb` next to `liquidglass.frag`; it is used as a fallback. |
 | Glass shows no wallpaper | Wallpaper not detected: see [Wallpaper](#wallpaper). |
 | Changing the wallpaper only changes the widgets and menus | `awww` is not installed or its daemon can't start. Install it, or set `wallpaperCmd` (see [Wallpaper](#wallpaper)); the log shows `[wallpaper] error:`. |
-| Blank app icons | No Qt icon theme: `macshell-start` picks your GTK theme or Papirus / WhiteSur / Tela / Adwaita if installed. Otherwise install one (`sudo pacman -S papirus-icon-theme`) or set `QS_ICON_THEME` in `~/.config/macshell/env`. |
+| Blank app icons | No Qt icon theme: `pearshell-start` picks your GTK theme or Papirus / WhiteSur / Tela / Adwaita if installed. Otherwise install one (`sudo pacman -S papirus-icon-theme`) or set `QS_ICON_THEME` in `~/.config/pearshell/env`. |
 | Wallpaper is gone after a reboot | See [Fresh Arch install](#fresh-arch-install-recommended-route). Check `awww` is installed (`bash install.sh --doctor`) and pick the wallpaper once in the picker. |
-| Slow or choppy on an old laptop | `bash install.sh --low-power`, and try `QSG_RHI_BACKEND=opengl` in `~/.config/macshell/env`. |
+| Slow or choppy on an old laptop | `bash install.sh --low-power`, and try `QSG_RHI_BACKEND=opengl` in `~/.config/pearshell/env`. |
 | No notifications | Another daemon owns the D-Bus name. Disable it and restart the shell. |
 | Window menu actions, Alt+Tab focus, paste-after-pick, Log Out or the floating Settings window do nothing | Not on a Lua-config Hyprland 0.55+: run `hyprctl dispatch 'hl.dsp.no_op()'`. |
 | No window previews / glass behind windows | Quickshell built without Hyprland Toplevel Export, or Settings → Dock Behavior → *Live window capture* is off. |
 | Bluetooth shows nothing / won't power on | `systemctl status bluetooth` must be active (`sudo systemctl enable --now bluetooth`), `bluetoothctl show` must list a controller, and `rfkill list bluetooth` must not say *Soft blocked: yes* (the switch in Control Center un-blocks it). Pairing a new device: put it in pairing mode, open Control Center → Bluetooth (it scans for 10 s) and click it. |
-| MacShell does not start with Hyprland | Hyprland 0.55+ with `hyprland.lua` ignores `hyprland.conf`: the autostart must be in the Lua file (`bash install.sh` puts it there). Test it by hand with `sh ~/.local/bin/macshell-start`. |
+| PearShell does not start with Hyprland | Hyprland 0.55+ with `hyprland.lua` ignores `hyprland.conf`: the autostart must be in the Lua file (`bash install.sh` puts it there). Test it by hand with `sh ~/.local/bin/pearshell-start`. |
 | Log | `qs log` (see `qs --help` for selecting the config). |
 
 ## Known issues
 
-**Shell crash with `wl_display#1: error 0: invalid object NNN`** when many windows open/close quickly (a game launching,
-spamming terminals) while live window capture runs. A window closes while a capture frame for it is still pending; Hyprland
-does not answer that frame, the shell then destroys it, and the compositor drops the Wayland connection. Mitigations:
-
-- Settings → Menu Bar → turn **Real-time glass** off (far fewer captures; the biggest win).
-- Settings → Dock Behavior → turn **Live window capture** off.
-- The shell already pauses glass captures while windows open/close.
-- Auto-restart: the autostart the installer adds (`macshell-start`) already restarts the shell after a crash.
+**Shell crash with `wl_display#1: error 0: invalid object NNN`.** When a program asks Hyprland for a picture of a window that
+closed a moment ago, Hyprland does not create the object it was asked for (`captureToplevel` in `ToplevelExport.cpp`), and ends
+the program's connection when that object is cleaned up. PearShell therefore captures windows only while glass is on screen, once
+a second. It can still happen when a window closes while a menu, a Dock preview or Mission Control is open; `pearshell-start` then
+starts the shell again. Leave **Real-time glass** (Settings → Menu Bar) off: it captures all the time.
 
 **Glitchy window capture** (previews or glass showing a wrong or stale frame): turn off Settings → Dock Behavior →
 **Live window capture**.
@@ -468,5 +455,18 @@ Reproduced on Hyprland 0.56.2 / Quickshell 0.3.2.
 
 ## Credits
 
-Created by [Rickky](https://github.com/0-ss) (owner), with [vSuol](https://github.com/vsoultann) (collaborator).
+MacShell, which nearly all of this is, was created by [Rickky](https://github.com/0-ss) (owner), with
+[vSuol](https://github.com/vsoultann) (collaborator), and is MIT licensed; the licence is unchanged in [LICENSE](LICENSE).
+
+- Mission Control: [lucioooofacc](https://github.com/lucioooofacc) ([MacShell PR 80](https://github.com/0-ss/MacShell/pull/80)).
+- Password sheet: [Pacorbemo](https://github.com/Pacorbemo) ([MacShell PR 78](https://github.com/0-ss/MacShell/pull/78)).
+- Also from pull requests to MacShell that are not merged there yet:
+  [ikurnavenkov](https://github.com/ikurnavenkov) (window title bars, minimise, one-time codes, Dock tint),
+  [zSnowww](https://github.com/zSnowww) (Wi-Fi and Bluetooth), [Valtterios](https://github.com/Valtterios) (brightness, glass, tray,
+  desktop icons), [shuretokki](https://github.com/shuretokki) (tray and Dock settings), [MythosOfs](https://github.com/MythosOfs)
+  (Control Center connections), [w4nnnn](https://github.com/w4nnnn) (reminders widget), [freroxx](https://github.com/freroxx)
+  (About window) and [VlCTQR](https://github.com/VlCTQR) (calculator).
+- The island's behaviour is inspired by [quickshell-dynamic-island](https://github.com/lunanoir21/quickshell-dynamic-island) by
+  lunanoir21, its notch look by [macnotch](https://macnotch.web.app). No code was taken from either.
+
 Emoji data from [GitHub gemoji](https://github.com/github/gemoji) (MIT).
